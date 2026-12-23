@@ -8,12 +8,13 @@
   "zh": {
     "profile": {
       "name": "赵铖城",
-      "role": "AI 产品经理",
-      "focus": "智能硬件 · 大模型应用",
-      "status": "正在寻找产品经理实习机会",
+      "role": "产品经理（AI 方向）",
+      "focus": "AI 耳机与智能硬件 · 大模型应用",
+      "status": "2028 届硕士在读 · 正在寻找产品经理实习机会",
       "location": "深圳 / 广州 / 北京",
-      "bio": "香港中文大学（深圳）通信工程硕士在读，现为韶音 AI 产品实习生。我为医疗、IT 和销售团队设计会议纪要提示词，用评测集验证优化效果。",
-      "summary": "在韶音参与 AI 耳机的会议纪要功能设计与评测，具备用户调研、竞品分析、原型设计和跨团队协作经验。"
+      "bio": "香港中文大学（深圳）通信工程硕士在读，现为韶音科技 AI 产品实习生，主要负责会议办公场景的 AI 耳机产品项目。我从行业会议的信息需求出发设计专用提示词并用评测集验证优化，也参与新一代产品的竞品、接入与端侧方案调研。希望成为一名既懂技术又懂用户的 AI 产品经理。",
+      "summary": "通信工程硕士在读（港中深），现任韶音科技 AI 产品实习生，求职方向为 AI / 智能硬件产品经理。主要负责会议办公 AI 耳机项目：设计行业会议纪要提示词并用评测集验证效果；参与新一代产品竞品、MCP/CLI 接入与端侧 ASR 调研及健身产品用户调研，可对接前后端推进需求落地。",
+      "tags": "用户研究 / 提示词与评测 / 竞品分析 / 跨团队推进"
     },
     "experience": [
       {
@@ -21,9 +22,10 @@
         "role": "AI 产品实习生",
         "period": "2026.10 - 至今",
         "points": [
-          "会议纪要优化｜针对医疗、IT、销售会议的不同信息需求，为办公 AI 耳机设计行业专用提示词。结合不同模型的输出偏好调整提示词，设计评测集验证优化效果。",
-          "新品调研｜对比国内外同类产品，调研目标软件对 MCP、CLI 等接入方式的支持情况，分析竞品端侧语音识别（ASR）方案，输出竞品分析文档。",
-          "用户调研与协作｜参与健身产品用户调研，向前后端开发团队提供产品需求，沟通并确认实现要求。"
+          "会议纪要设计｜主要负责公司 AI 耳机产品项目（主打会议办公）。面向医疗、IT、销售等行业，结合各自的会议特点设计行业专用会议纪要提示词，而不是使用通用模板。",
+          "模型偏好与评测验证｜结合不同模型的输出偏好优化提示词；设计评测集，对比不同提示词方案生成的会议纪要，验证优化方案是否有效。",
+          "新一代产品调研｜参与新一代产品开发，对比国内外竞品，研究 MCP、CLI 等目标接入软件的支持情况，开展端侧 ASR 竞品分析，产出竞品分析文档。",
+          "用户调研与需求对接｜参与公司健身产品用户调研；对接前后端开发团队，提供产品需求并对齐实现要求。"
         ]
       },
       {
@@ -50,13 +52,13 @@
         "title": "AI 耳机 · 行业会议纪要",
         "group": "ai",
         "cover": "audio",
-        "label": "韶音实习",
+        "label": "韶音科技 · AI 产品实习生",
         "period": "2026.10 - 至今",
-        "subtitle": "为医疗、IT 和销售团队设计专用的 AI 会议纪要。",
-        "tags": "场景分析 / 提示词优化 / 效果评测",
-        "problem": "医疗、IT 和销售团队在会后需要回顾的信息不同。如何让 AI 耳机生成的纪要贴合各自的工作场景？",
-        "decision": "先按行业区分会议的关注点，再分别设计专用提示词。考虑到不同模型对相同指令的响应存在差异，针对各模型的输出偏好调整提示词。",
-        "result": "完成三个行业场景的提示词设计，并设计评测集，用于比较不同提示词方案生成的纪要，验证优化是否有效。",
+        "subtitle": "让会议办公 AI 耳机，按行业关注点提炼会后要回顾的信息。",
+        "tags": "场景定义 / 行业提示词 / 模型偏好适配 / 评测集验证",
+        "problem": "这款 AI 耳机主打会议办公，但医疗、IT、销售团队会后要回顾的信息各不相同。如何让会议纪要贴合各行业的工作场景，而不是只给一份通用总结？",
+        "decision": "① 先按行业拆解会议关注点，为医疗、IT、销售分别设计专用提示词，而不是一套通用模板；\n② 针对不同模型对相同指令的响应偏好，调整提示词；\n③ 设计评测集，对比不同提示词方案生成的纪要，用于判断优化是否有效。",
+        "result": "交付医疗、IT、销售场景的专用会议纪要提示词与一套评测集，形成可比较不同提示词方案、验证优化有效性的评测依据；过程中对接前后端开发，对齐需求与实现要求。",
         "resume": ""
       },
       {
@@ -84,6 +86,19 @@
         "decision": "将 30 道题分成 15 道常规题、9 道边界题和 6 道超纲对抗题。在相同题集上比较 DeepSeek 与 Qwen，逐步加入证据和推理要求，记录答案、证据、置信度及首字延迟。",
         "result": "形成可重复使用的模型对比表、Token 成本台账与失败归因规则，为模型选型、提示词迭代和拒答边界提供依据。",
         "resume": "构建覆盖常规、边界与超纲问题的 30 题评测集，用三版提示词对比 DeepSeek 与 Qwen。跟踪回答质量、首字延迟和 Token 成本，归纳失败原因并制定拒答规则。"
+      },
+      {
+        "title": "新一代 AI 耳机 · 竞品与接入调研",
+        "group": "ai",
+        "cover": "research",
+        "label": "韶音科技 · AI 产品实习生",
+        "period": "2026.10 - 至今",
+        "subtitle": "从国内外竞品、MCP/CLI 接入到端侧 ASR，为新一代产品开发梳理竞品与方案参考。",
+        "tags": "竞品分析 / MCP 与 CLI 接入 / 端侧 ASR / 竞品文档",
+        "problem": "参与新一代产品开发时，需要先看清三个问题：国内外同类产品做得怎么样？目标软件对 MCP、CLI 等接入方式的支持情况如何？竞品的端侧 ASR 走了哪些路线？相关信息分散，需要系统梳理。",
+        "decision": "① 对比国内外竞品，梳理产品定位与功能差异；\n② 调研目标软件对 MCP、CLI 等接入方式的支持情况；\n③ 分析竞品的端侧 ASR 方案，并把结论整理为一份竞品分析文档。",
+        "result": "产出竞品分析文档，覆盖国内外竞品对比、目标软件 MCP/CLI 接入调研与端侧 ASR 竞品分析，为新一代产品开发提供调研参考。",
+        "resume": ""
       },
       {
         "title": "Agent 调度与工具调用",
@@ -143,15 +158,19 @@
     ],
     "skills": [
       {
-        "category": "产品设计",
-        "items": "用户调研、竞品分析、用户旅程、PRD 撰写、Figma 交互原型"
+        "category": "产品规划与用户研究",
+        "items": "用户调研、需求分析、场景拆解、竞品分析、用户旅程、PRD 撰写"
       },
       {
-        "category": "AI 产品",
-        "items": "提示词设计、评测集构建、RAG、Agent 工具调用、成本与延迟分析"
+        "category": "AI 产品与评测",
+        "items": "行业提示词设计、模型偏好适配、评测集构建、效果验证、RAG、Agent 工具调用"
       },
       {
-        "category": "技术与语言",
+        "category": "项目推进与协作",
+        "items": "需求对齐、前后端协作、Figma 交互原型、产品文档、竞品分析报告"
+      },
+      {
+        "category": "技术理解与工具",
         "items": "Python、C++、MATLAB、ROS 2、嵌入式开发、英语 IELTS 6.5"
       }
     ]
@@ -159,12 +178,13 @@
   "en": {
     "profile": {
       "name": "Chengcheng Zhao",
-      "role": "AI Product Manager",
-      "focus": "Smart hardware & AI applications",
-      "status": "Open to product management internships",
+      "role": "Product Manager (AI)",
+      "focus": "AI headphones & smart hardware · LLM applications",
+      "status": "Class of 2028 master’s student · Seeking product management internships",
       "location": "Shenzhen / Guangzhou / Beijing",
-      "bio": "I’m a master’s student at CUHK-Shenzhen and an AI product intern at Shokz. I design and evaluate meeting summaries for healthcare, IT and sales teams.",
-      "summary": "AI product intern at Shokz working on meeting summaries for AI headphones. Experienced in user research, competitive analysis, prototyping and cross-functional delivery."
+      "bio": "I’m a master’s student in Communications Engineering at CUHK-Shenzhen and an AI Product Intern at Shokz, working primarily on its meeting-and-office AI headphone product project. I design industry-specific meeting-summary prompts based on each industry’s needs, optimize them for different models, and validate improvements with an evaluation set. I have also contributed to competitive, MCP/CLI integration and on-device ASR research for the next-generation product. I aim to be an AI product manager who understands both technology and users.",
+      "summary": "Master’s student in Communications Engineering at CUHK-Shenzhen and an AI Product Intern at Shokz, seeking an AI / smart-hardware Product Manager role. Focused on Shokz’s meeting-and-office AI headphone product: designed industry-specific meeting-summary prompts and built an evaluation set to validate improvements; contributed to next-gen product competitor, MCP/CLI integration and on-device ASR research, fitness-product user research and requirements alignment with frontend and backend teams.",
+      "tags": "User research / Prompts & evaluation / Competitive analysis / Cross-team delivery"
     },
     "experience": [
       {
@@ -172,9 +192,10 @@
         "role": "AI Product Intern",
         "period": "Oct 2026 - Present",
         "points": [
-          "Meeting summaries｜Designed prompts for healthcare, IT and sales meetings on AI headphones. Adapted instructions to each model’s behavior and built an evaluation set to test the changes.",
-          "Product research｜Compared domestic and international competitors, investigated MCP and CLI integration options for target apps and documented on-device speech recognition approaches.",
-          "Research and delivery｜Participated in fitness product user research and clarified requirements with frontend and backend developers."
+          "Meeting-summary design | Primarily worked on the company’s AI headphone product project for meeting and office scenarios. Designed industry-specific meeting-summary prompts for industries such as healthcare, IT and sales, tailored to each industry’s meeting characteristics instead of using a generic template.",
+          "Model adaptation & evaluation | Optimized prompts based on different models’ output preferences; designed an evaluation set to compare meeting summaries produced by different prompt approaches and validate whether the optimizations were effective.",
+          "Next-gen product research | Contributed to next-generation product development by comparing domestic and international competitors, studying MCP and CLI integration support in target apps, analyzing competitors’ on-device ASR approaches and producing a competitive-analysis report.",
+          "User research & requirements | Participated in user research for the company’s fitness product; worked with frontend and backend developers to provide product requirements and align on implementation details."
         ]
       },
       {
@@ -198,16 +219,16 @@
     ],
     "projects": [
       {
-        "title": "AI meeting summaries",
+        "title": "AI headphones · Industry meeting summaries",
         "group": "ai",
         "cover": "audio",
-        "label": "AI Product Intern",
+        "label": "Shokz · AI Product Intern",
         "period": "Oct 2026 - Present",
-        "subtitle": "Designing meeting notes for healthcare, IT and sales teams.",
-        "tags": "User needs / Prompt design / Evaluation",
-        "problem": "People in healthcare, IT and sales need different information after a meeting. How could the same pair of AI headphones capture what matters to each team?",
-        "decision": "I identified the key information for each industry and designed separate prompts. I then adjusted the instructions to match how different models responded.",
-        "result": "I created prompts for three industries and designed an evaluation set to compare the resulting summaries and test whether the changes helped.",
+        "subtitle": "Tailoring meeting summaries on a meeting-and-office AI headphone to what each industry needs to recall.",
+        "tags": "Scenario definition / Industry prompts / Model adaptation / Evaluation set",
+        "problem": "The AI headphone is built for meeting and office work, but healthcare, IT and sales teams look for different things in a meeting recap. How could summaries fit each industry’s actual work instead of being one generic recap?",
+        "decision": "1. Mapped what each industry needs from a meeting summary, then wrote dedicated prompts for healthcare, IT and sales instead of one generic template.\n2. Tuned the prompts to different models’ response preferences.\n3. Designed an evaluation set to compare summaries from different prompt approaches and judge whether the changes helped.",
+        "result": "Delivered dedicated meeting-summary prompts for healthcare, IT and sales plus an evaluation set for comparing prompt approaches and validating the optimizations. Worked with frontend and backend developers to align requirements and implementation details.",
         "resume": ""
       },
       {
@@ -235,6 +256,19 @@
         "decision": "I tested DeepSeek and Qwen on 15 routine, nine boundary and six adversarial questions. Three prompt variants introduced evidence and reasoning requirements. I recorded answers, evidence, confidence and time to first token.",
         "result": "I built a reusable comparison table and token cost ledger, classified failures and defined refusal rules to guide model and prompt selection.",
         "resume": "Compared DeepSeek and Qwen using three prompt variants and 30 routine, boundary and adversarial questions. Tracked quality, time to first token and token costs, classified failures and defined refusal rules."
+      },
+      {
+        "title": "Next-gen AI headphones · Competitive & integration research",
+        "group": "ai",
+        "cover": "research",
+        "label": "Shokz · AI Product Intern",
+        "period": "Oct 2026 - Present",
+        "subtitle": "Surveying domestic and international competitors, MCP/CLI integration and on-device ASR to support next-generation product development.",
+        "tags": "Competitive analysis / MCP and CLI integration / On-device ASR / Research report",
+        "problem": "Work on the next-generation product started with three questions: how do domestic and international competitors compare, how do target apps support integration via MCP or CLI, and which on-device ASR approaches are competitors taking? The information was scattered and needed to be organized.",
+        "decision": "1. Compared domestic and international competitors and mapped differences in positioning and features.\n2. Investigated MCP and CLI integration support in target applications.\n3. Analyzed competitors’ on-device ASR approaches and consolidated the findings into a competitive-analysis report.",
+        "result": "Produced a competitive analysis report covering the domestic and international landscape, MCP/CLI integration in target apps and on-device ASR competitor approaches, as research input for next-generation product development.",
+        "resume": ""
       },
       {
         "title": "Agent orchestration",
@@ -294,15 +328,19 @@
     ],
     "skills": [
       {
-        "category": "Product",
-        "items": "User research, competitive analysis, journey mapping, PRDs, Figma prototyping"
+        "category": "Product planning & research",
+        "items": "User research, requirements analysis, scenario discovery, competitive analysis, user journeys, PRDs"
       },
       {
-        "category": "AI products",
-        "items": "Prompt design, evaluation sets, RAG, agent tools, cost and latency analysis"
+        "category": "AI products & evaluation",
+        "items": "Industry prompt design, model-behavior adaptation, evaluation-set design, validation, RAG, agent tool calling"
       },
       {
-        "category": "Technical",
+        "category": "Delivery & collaboration",
+        "items": "Requirement alignment, frontend/backend collaboration, Figma prototypes, product documentation, competitive-analysis reports"
+      },
+      {
+        "category": "Technical fluency",
         "items": "Python, C++, MATLAB, ROS 2, embedded systems, English (IELTS 6.5)"
       }
     ]

@@ -61,10 +61,14 @@ app.innerHTML = `
     ${p.status ? `<div class="status"><i></i>${e(p.status)}</div>` : ''}
     <h1>${t('你好，我是', 'Hi, I’m ')}<span>${e(p.name)}<svg viewBox="0 0 200 15" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 Q82 -2 196 7 Q142 5 95 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg></span></h1>
     <div class="role">${e(p.role)}<span>${e(p.focus)}</span></div>
+    ${p.tags ? `<div class="hero-tags">${p.tags.split(' / ').map((tag) => `<span>${e(tag)}</span>`).join('')}</div>` : ''}
     <p>${e(p.bio)}</p>
     <div class="buttons">${resume}<a class="button" href="${mail}">${icon('mail')}${t('给我发邮件', 'Email me')}</a></div>
   </div>
-  <img class="hero-art" src="assets/images/hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
+  <figure class="hero-photo">
+    <img src="${photo(c.photo)}" alt="${e(p.name)} 正装照" fetchpriority="high">
+    <figcaption><span>${t('求职方向', 'Target role')}</span>${t('产品经理（PM）', 'Product Manager')}</figcaption>
+  </figure>
 </section>
 ${
   projects.length
@@ -109,12 +113,21 @@ ${
 ${
   skills.length
     ? `<section id="skills">${heading('skills')}
-  <div class="grid">${skills.map((s) => `<article><h3>${e(s.category)}</h3><p>${e(s.items)}</p></article>`).join('')}</div>
+  <div class="grid skills-grid">${skills
+    .map(
+      (s) =>
+        `<article><h3>${e(s.category)}</h3><div class="skill-tags">${(s.items || '')
+          .split(/[、,，]/)
+          .map((x) => x.trim())
+          .filter(Boolean)
+          .map((x) => `<span>${e(x)}</span>`)
+          .join('')}</div></article>`,
+    )
+    .join('')}</div>
 </section>`
     : ''
 }
 <section id="contact">
-  <img src="${photo(c.photo)}" alt="${e(p.name)}">
   <div><h2>${labels.contact}</h2><div class="contact-links">
     <a href="${mail}">${e(c.email)}</a>
     <button class="copy" aria-label="${t('复制邮箱', 'Copy email')}">${icon('copy')}</button>
@@ -180,10 +193,16 @@ function showCases(key) {
   $('#cases').innerHTML = projects
     .map((x, i) => {
       if (key === 'featured' ? i >= 3 : key !== 'all' && x.group !== key) return '';
+      const tags = (x.tags || '')
+        .split('/')
+        .map((tag) => tag.trim())
+        .filter(Boolean);
       return `<button class="case" data-index="${i}">
       <span class="cover ${e(x.cover)}"><span>${e(filters[x.group])}</span></span>
       <span class="case-heading">${e(x.title)} ${icon('arrow')}</span>
       <span class="desc">${e(x.subtitle)}</span>
+      ${tags.length ? `<span class="case-tags">${tags.map((tag) => `<i>${e(tag)}</i>`).join('')}</span>` : ''}
+      ${x.result ? `<span class="case-result"><b>${t('交付与验证', 'Outcome')}</b>${e(x.result)}</span>` : ''}
     </button>`;
     })
     .join('');
@@ -198,9 +217,13 @@ if (projects.length) {
     const card = event.target.closest('button');
     if (!card) return;
     const x = projects[+card.dataset.index];
+    const dialogTags = (x.tags || '')
+      .split('/')
+      .map((tag) => tag.trim())
+      .filter(Boolean);
     $('dialog article').innerHTML =
       `<small>${e(x.label)} · ${e(x.period)}</small><h2 id="caseTitle">${e(x.title)}</h2>
-      <p>${e(x.tags)}</p>` +
+      <div class="dialog-tags">${dialogTags.map((tag) => `<span>${e(tag)}</span>`).join('')}</div>` +
       [
         [t('用户问题', 'Problem'), x.problem],
         [t('方案与取舍', 'Approach'), x.decision],

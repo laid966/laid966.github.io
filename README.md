@@ -25,4 +25,4 @@ python -m pip install playwright pymupdf
 python _tools/build_pdf.py
 ```
 
-网站使用原生 ES 模块，无前端构建步骤。首页人物为根据本人照片制作的插画，项目封面为概念配图，简历使用真实证件照。
+网站使用原生 ES 模块，无前端构建步骤。首页使用本人正装照（可在后台更换），项目封面为概念配图，简历使用真实证件照。

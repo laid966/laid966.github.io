@@ -12,7 +12,7 @@ const tabs = {
 };
 const fields = {
   contact: ['phone', 'email', 'github'],
-  profile: ['name', 'role', 'focus', 'status', 'location', 'bio', 'summary'],
+  profile: ['name', 'role', 'focus', 'status', 'location', 'tags', 'bio', 'summary'],
   experience: ['company', 'role', 'period', 'points'],
   projects: [
     'title',
@@ -38,6 +38,7 @@ const names = {
   role: '岗位',
   focus: '求职方向',
   status: '求职状态',
+  tags: '首页能力标签（用 / 分隔）',
   location: '意向城市',
   bio: '首页介绍',
   summary: '简历简介',
@@ -63,7 +64,7 @@ const names = {
 };
 const choices = {
   group: { ai: 'AI 产品', design: '产品设计', tech: '技术探索' },
-  cover: { audio: '音频', map: '地图', cube: '模型', drone: '无人机' },
+  cover: { audio: '音频', research: '产品研究', map: '地图', cube: '模型', drone: '无人机' },
   logo: { '': '无', cuhksz: '港中深', uestc: '电子科大' },
 };
 const multiline = [

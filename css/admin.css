@@ -180,3 +180,12 @@
     font-size: 15px;
   }
 }
+@media (max-width: 400px) {
+  .admin .bar {
+    height: auto;
+    min-height: 68px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
