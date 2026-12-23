@@ -67,6 +67,6 @@ export const photo = (url) =>
 export const brand = (name) =>
   `<a class="brand" href="${link('./')}"><img src="assets/mark.svg" alt="">${esc(name)}</a>`;
 export const point = (line) => {
-  const [lead, ...body] = line.split('｜');
+  const [lead, ...body] = line.split(/[｜|]/);
   return body.length ? `<strong>${esc(lead)}</strong> ${esc(body.join('｜'))}` : esc(line);
 };

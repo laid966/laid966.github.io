@@ -10,10 +10,10 @@
       "name": "赵铖城",
       "role": "产品经理（AI 方向）",
       "focus": "AI 耳机与智能硬件 · 大模型应用",
-      "status": "2028 届硕士在读 · 正在寻找产品经理实习机会",
+      "status": "求职方向：产品经理（AI 方向）",
       "location": "深圳 / 广州 / 北京",
-      "bio": "香港中文大学（深圳）通信工程硕士在读，现为韶音科技 AI 产品实习生，主要负责会议办公场景的 AI 耳机产品项目。我从行业会议的信息需求出发设计专用提示词并用评测集验证优化，也参与新一代产品的竞品、接入与端侧方案调研。希望成为一名既懂技术又懂用户的 AI 产品经理。",
-      "summary": "通信工程硕士在读（港中深），现任韶音科技 AI 产品实习生，求职方向为 AI / 智能硬件产品经理。主要负责会议办公 AI 耳机项目：设计行业会议纪要提示词并用评测集验证效果；参与新一代产品竞品、MCP/CLI 接入与端侧 ASR 调研及健身产品用户调研，可对接前后端推进需求落地。",
+      "bio": "就读于香港中文大学（深圳）通信工程硕士项目。有韶音科技 AI 产品实习经历：作为实习生参与会议办公场景的 AI 耳机产品项目，从行业会议的信息需求出发设计行业专用提示词，并用评测集验证优化；也参与新一代产品的竞品、接入与端侧方案调研。希望成为一名既懂技术又懂用户的 AI 产品经理。",
+      "summary": "就读于香港中文大学（深圳）通信工程硕士项目，本科毕业于电子科技大学通信工程，具备通信与机器人研发背景。有韶音科技 AI 产品实习经历，参与会议办公 AI 耳机产品项目：针对医疗、IT、销售等行业设计会议纪要提示词，结合模型偏好优化并用评测集验证效果；参与新一代产品竞品、MCP/CLI 接入与端侧 ASR 调研，参与健身产品用户调研并对接前后端需求。求职方向为 AI / 智能硬件产品经理。",
       "tags": "用户研究 / 提示词与评测 / 竞品分析 / 跨团队推进"
     },
     "experience": [
@@ -22,7 +22,7 @@
         "role": "AI 产品实习生",
         "period": "2026.10 - 至今",
         "points": [
-          "会议纪要设计｜主要负责公司 AI 耳机产品项目（主打会议办公）。面向医疗、IT、销售等行业，结合各自的会议特点设计行业专用会议纪要提示词，而不是使用通用模板。",
+          "会议纪要设计｜实习期间参与会议办公场景的 AI 耳机产品项目，面向医疗、IT、销售等行业，结合各自的会议特点设计行业专用会议纪要提示词，而不是使用通用模板。",
           "模型偏好与评测验证｜结合不同模型的输出偏好优化提示词；设计评测集，对比不同提示词方案生成的会议纪要，验证优化方案是否有效。",
           "新一代产品调研｜参与新一代产品开发，对比国内外竞品，研究 MCP、CLI 等目标接入软件的支持情况，开展端侧 ASR 竞品分析，产出竞品分析文档。",
           "用户调研与需求对接｜参与公司健身产品用户调研；对接前后端开发团队，提供产品需求并对齐实现要求。"
@@ -180,10 +180,10 @@
       "name": "Chengcheng Zhao",
       "role": "Product Manager (AI)",
       "focus": "AI headphones & smart hardware · LLM applications",
-      "status": "Class of 2028 master’s student · Seeking product management internships",
+      "status": "Product management focus · AI & smart hardware",
       "location": "Shenzhen / Guangzhou / Beijing",
-      "bio": "I’m a master’s student in Communications Engineering at CUHK-Shenzhen and an AI Product Intern at Shokz, working primarily on its meeting-and-office AI headphone product project. I design industry-specific meeting-summary prompts based on each industry’s needs, optimize them for different models, and validate improvements with an evaluation set. I have also contributed to competitive, MCP/CLI integration and on-device ASR research for the next-generation product. I aim to be an AI product manager who understands both technology and users.",
-      "summary": "Master’s student in Communications Engineering at CUHK-Shenzhen and an AI Product Intern at Shokz, seeking an AI / smart-hardware Product Manager role. Focused on Shokz’s meeting-and-office AI headphone product: designed industry-specific meeting-summary prompts and built an evaluation set to validate improvements; contributed to next-gen product competitor, MCP/CLI integration and on-device ASR research, fitness-product user research and requirements alignment with frontend and backend teams.",
+      "bio": "I’m a master’s student in Communications Engineering at CUHK-Shenzhen with AI product internship experience at Shokz. During my internship, I contributed to a meeting-and-office AI headphone product project. I designed industry-specific meeting-summary prompts based on each industry’s needs, optimized them for different models, and validated improvements with an evaluation set. I also contributed to competitive, MCP/CLI integration and on-device ASR research for the next-generation product. I aim to be an AI product manager who understands both technology and users.",
+      "summary": "Master’s student in Communications Engineering at CUHK-Shenzhen, with a bachelor’s degree in Communications Engineering from UESTC and a background in communications and robotics R&D. During an AI product internship at Shokz, contributed to a meeting-and-office AI headphone product project: designed industry-specific meeting-summary prompts for healthcare, IT and sales, adapted them to different models’ preferences, and built an evaluation set to validate improvements. Also contributed to next-generation product research on domestic and international competitors, MCP/CLI integration and on-device ASR, participated in fitness-product user research, and aligned product requirements with frontend and backend developers. Seeking AI / smart-hardware Product Manager roles.",
       "tags": "User research / Prompts & evaluation / Competitive analysis / Cross-team delivery"
     },
     "experience": [
@@ -192,7 +192,7 @@
         "role": "AI Product Intern",
         "period": "Oct 2026 - Present",
         "points": [
-          "Meeting-summary design | Primarily worked on the company’s AI headphone product project for meeting and office scenarios. Designed industry-specific meeting-summary prompts for industries such as healthcare, IT and sales, tailored to each industry’s meeting characteristics instead of using a generic template.",
+          "Meeting-summary design | During the internship, contributed to a meeting-and-office AI headphone product project. Designed industry-specific meeting-summary prompts for industries such as healthcare, IT and sales, tailored to each industry’s meeting characteristics instead of using a generic template.",
           "Model adaptation & evaluation | Optimized prompts based on different models’ output preferences; designed an evaluation set to compare meeting summaries produced by different prompt approaches and validate whether the optimizations were effective.",
           "Next-gen product research | Contributed to next-generation product development by comparing domestic and international competitors, studying MCP and CLI integration support in target apps, analyzing competitors’ on-device ASR approaches and producing a competitive-analysis report.",
           "User research & requirements | Participated in user research for the company’s fitness product; worked with frontend and backend developers to provide product requirements and align on implementation details."
