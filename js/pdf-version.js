@@ -1,0 +1,1 @@
+export const pdfVersion = '72a122da4bfdc8c7af522557be0478df75370fe976d82642eb5497884bdaac15';

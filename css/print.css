@@ -1,110 +1,296 @@
-/* ==========================================================================
-   A4 纸张矢量级打印样式 (Print Optimized CSS)
-   目标：完全隐藏网页导航与操作按钮，消除屏幕阴影，按标准纸质排版单页/双页
-   ========================================================================== */
-
-@page {
-  size: A4 portrait;
-  margin: 12mm 14mm 12mm 14mm;
+.resume {
+  background: #efefed;
+  --ink: #142138;
+  --muted: #384455;
+  --accent: #ae4019;
+  --paper: white;
+  color: #273343;
 }
-
+.tools,
+.sheet {
+  width: 210mm;
+  max-width: 100%;
+  margin: auto;
+}
+.tools,
+.tools a,
+.info,
+.identity,
+.line,
+.target {
+  display: flex;
+  align-items: center;
+}
+.tools {
+  gap: 16px;
+  padding: 18px 0;
+}
+.tools a {
+  gap: 8px;
+  font-weight: 600;
+}
+.tools .language {
+  margin-left: auto;
+}
+.tools .button {
+  height: 42px;
+  font-size: 14px;
+  padding: 0 18px;
+}
+.sheet {
+  background: white;
+  box-shadow: 0 10px 45px #18212d10;
+  margin-bottom: 30px;
+  padding: 11mm 14mm;
+  font:
+    10.25pt/1.58 'Microsoft YaHei',
+    'PingFang SC',
+    Arial,
+    sans-serif;
+}
+.sheet h1,
+.sheet h2,
+.sheet h3,
+.sheet b,
+.sheet strong,
+.target {
+  color: var(--ink);
+}
+.sheet h1 {
+  font-size: 25pt;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  margin: 0 0 4pt;
+}
+.identity,
+.line {
+  justify-content: space-between;
+  gap: 10pt;
+  align-items: flex-start;
+}
+.identity {
+  align-items: center;
+}
+.identity img {
+  width: 24mm;
+  height: 32mm;
+  object-fit: cover;
+}
+.target {
+  font-weight: 700;
+  font-size: 13pt;
+  gap: 12pt;
+  margin-bottom: 5pt;
+  flex-wrap: wrap;
+}
+.target span {
+  font-weight: 500;
+  font-size: 10.5pt;
+}
+.info,
+.cities {
+  color: var(--muted);
+  font-size: 9.6pt;
+  line-height: 1.7;
+}
+.info {
+  flex-wrap: wrap;
+  gap: 0 14pt;
+}
+.sheet .summary {
+  margin-top: 8pt;
+  padding-top: 7pt;
+  border-top: 1.5pt solid var(--ink);
+}
+.sheet section {
+  border: 0;
+  padding: 0;
+  margin: 11pt 0 0;
+}
+.sheet h2 {
+  font-size: 12pt;
+  margin: 0 0 5pt;
+  letter-spacing: 0.05em;
+  gap: 8pt;
+  break-after: avoid;
+}
+.sheet h2:before {
+  content: '';
+  border-left: 2.7pt solid var(--accent);
+  height: 11pt;
+}
+.sheet h2:after {
+  content: '';
+  flex: 1;
+  border-bottom: 0.7pt solid #b3bdc8;
+}
+.sheet article,
+.identity,
+.skill {
+  break-inside: avoid;
+}
+.sheet article + article {
+  margin-top: 6pt;
+}
+.sheet h3 {
+  font-size: 10.8pt;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+.sheet h3 span {
+  display: inline-block;
+  margin-left: 10pt;
+  font-size: 10.2pt;
+  font-weight: 500;
+}
+.sheet time {
+  font:
+    600 9.5pt/1.6 Arial,
+    sans-serif;
+  color: var(--muted);
+}
+.sheet ul {
+  margin: 2pt 0 0;
+  padding: 0 0 0 13pt;
+}
+.sheet p,
+.sheet li {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 1.5pt 0 0;
+  padding: 0;
+}
+.sheet li::marker {
+  color: var(--accent);
+}
+.sheet strong {
+  margin-right: 4pt;
+}
+.skill {
+  display: grid;
+  grid-template-columns: 6.4em 1fr;
+  gap: 5pt;
+  margin-top: 1.5pt;
+}
+html:lang(en) .sheet {
+  font:
+    10.3pt/1.34 Arial,
+    sans-serif;
+}
+html:lang(en) .sheet h1 {
+  letter-spacing: -0.03em;
+  font-size: 23pt;
+}
+html:lang(en) .sheet h2 {
+  letter-spacing: 0;
+}
+html:lang(en) .sheet strong {
+  margin-right: 2pt;
+}
+html:lang(en) .sheet strong:after {
+  content: '.';
+}
+@page {
+  size: A4;
+  margin: 11mm 14mm;
+}
 @media print {
-  /* 隐藏所有网页交互控件 */
-  .no-print,
-  .site-header,
-  .site-footer,
-  .filter-tabs,
-  .btn,
-  .admin-bar,
-  .print-action-bar,
-  .modal-overlay {
-    display: none !important;
+  .tools {
+    display: none;
   }
-
-  body, html {
-    background: #FFFFFF !important;
-    color: #000000 !important;
-    font-size: 10.5pt !important;
-    line-height: 1.45 !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", serif !important;
-    margin: 0 !important;
-    padding: 0 !important;
+  .resume,
+  .sheet {
+    margin: 0;
+    padding: 0;
+    background: white;
+    box-shadow: none;
+    width: auto;
+    max-width: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
-
-  .resume-container {
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
+}
+@media screen and (max-width: 840px) {
+  .tools {
+    width: 95%;
+    gap: 10px;
+    font-size: 14px;
   }
-
-  /* 简历头部与头像 */
-  .resume-header {
-    border-bottom: 1.5pt solid #000000 !important;
-    padding-bottom: 8pt !important;
-    margin-bottom: 10pt !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
+  .tools .button {
+    font-size: 13px;
+    padding: 0 12px;
+    height: 38px;
   }
-
-  .resume-avatar {
-    width: 22mm !important;
-    height: 29mm !important;
-    object-fit: cover !important;
-    border: 0.5pt solid #888888 !important;
-    border-radius: 2px !important;
+  .sheet {
+    padding: 5vw;
+    margin: 0;
   }
-
-  /* 模块标题 */
-  .resume-section-title {
-    font-size: 11.5pt !important;
-    font-weight: 700 !important;
-    color: #000000 !important;
-    border-bottom: 1pt solid #333333 !important;
-    padding-bottom: 2pt !important;
-    margin-top: 10pt !important;
-    margin-bottom: 6pt !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5pt !important;
+}
+@media screen and (max-width: 650px) {
+  .tools {
+    gap: 7px;
   }
-
-  .resume-item {
-    page-break-inside: avoid !important;
-    margin-bottom: 8pt !important;
+  .tools .button {
+    padding: 0 10px;
+    gap: 5px;
   }
-
-  .resume-item-header {
-    display: flex !important;
-    justify-content: space-between !important;
-    font-weight: 600 !important;
-    font-size: 10.5pt !important;
-    margin-bottom: 2pt !important;
+  .tools svg {
+    width: 16px;
   }
-
-  .resume-item-sub {
-    font-size: 9.5pt !important;
-    color: #333333 !important;
-    margin-bottom: 3pt !important;
-    font-weight: 500 !important;
+  .sheet,
+  html:lang(en) .sheet {
+    font-size: 14px;
+    line-height: 1.65;
   }
-
-  .resume-bullets {
-    padding-left: 14pt !important;
-    margin: 0 !important;
+  .identity {
+    align-items: flex-start;
+    gap: 6px;
+    position: relative;
   }
-
-  .resume-bullets li {
-    font-size: 9.2pt !important;
-    line-height: 1.4 !important;
-    margin-bottom: 2pt !important;
-    color: #111111 !important;
+  .identity img {
+    position: absolute;
+    right: 0;
+    width: 64px;
+    height: 85px;
   }
-
-  /* 保证打印文字极清 */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+  .sheet h1,
+  html:lang(en) .sheet h1 {
+    font-size: 22px;
+    margin-right: 70px;
+  }
+  .target {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-right: 68px;
+    min-height: 48px;
+  }
+  .target span {
+    font-size: 13px;
+  }
+  .line {
+    flex-direction: column;
+    gap: 0;
+  }
+  .sheet h3 span {
+    display: block;
+    margin: 0;
+  }
+  .sheet section {
+    margin-top: 20px;
+  }
+  .info {
+    margin-top: 14px;
+  }
+  .sheet time {
+    font-weight: 400;
+  }
+  .sheet article + article {
+    margin-top: 14px;
+  }
+  .skill {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }

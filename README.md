@@ -1,61 +1,28 @@
-# 赵铖城 (Chengcheng Zhao) - 个人求职主页 & 智能简历系统
+# 赵铖城的产品经理作品集
 
-> 懂硬件的工程背景，正在用工程师的方法做 AI 产品。
-> 在线访问地址：**https://laid966.github.io**
+[主页](https://laid966.github.io/) · [中文简历](https://laid966.github.io/resume.html?lang=zh) · [English résumé](https://laid966.github.io/resume.html?lang=en)
 
----
+网站由 GitHub Pages 从 main 分支根目录发布。访客可以查看作品与下载简历。中英文正文分别存放在 content.json 的 zh 和 en 中，共用联系方式和照片。
 
-## 🌟 项目亮点
+## 在线编辑
 
-1. **现代开源设计语言（参考 umutxyp/Personal-Website · once-ui system）**：
-   - Geist / Geist Mono 字体、青色品牌色 + 红色强调色、playful 圆角半透明毛玻璃卡片；
-   - 点阵背景、48px 细分割线、居中 Hero（徽章胶囊 → 大标题 → 副线 → 带头像的 CTA 按钮）；
-   - 深浅双主题一键切换（`localStorage: data-theme`，默认跟随系统）；
-   - 桌面顶部毛玻璃导航，移动端自动变为底部悬浮胶囊导航；滚动入场动画。
-2. **官方校徽标识**：教育背景卡片内嵌香港中文大学（深圳）与电子科技大学官方透明底校徽横版标识。
-3. **完整真实的经历沉淀**：
-   - 教育背景：电子科技大学通信工程本科（数学竞赛/数模省级奖项） + 香港中文大学（深圳）通信工程硕士在读；
-   - 核心实习：港中深高拟人表情机器人团队研助（面部舵机控制、ROS2 链路、Audio2Face 转 RKNN NPU 部署）+ 科大讯飞运营技术支持（企业网络降本与管理流程系统化）；
-   - 个人作品：涵盖 AI 问答评测 Golden Set (M1)、Agent 核心调度机制、Linkus 校园地图社交 App、PX4 无人机视觉控制及多机定位算法。
-3. **独立标准简历视图与 A4 打印优化**：
-   - 提供 `/resume.html` 专属简历页；
-   - 内置矢量级 `@media print` 规则，点击“打印 / 导出 PDF”即可无缝导出不跨页截断的标准求职简历。
-4. **可视化后台与智能简历导入中心（私密，仅站长本人）**：
-   - `/admin.html` 为密码保护页面（SHA-256 哈希校验 + 会话解锁），主页/简历/页脚均无公开入口；
-   - 可以在网页端直接增删改所有经历并即刻保存在本地；
-   - 支持粘贴 **LinkedIn / 大厂招聘平台** 的简历文本，智能算法一键抽取姓名、联系方式、院校与实习经历并自动填充。
+1. 使用 laid966 登录 GitHub，前往[创建精细访问令牌](https://github.com/settings/personal-access-tokens/new)。仅选择 laid966.github.io 仓库，授予 Contents 的 Read and write 权限，设置合适的到期日。请勿向其他人发送令牌。
+2. 在本站的 [管理页](https://laid966.github.io/admin.html) 输入令牌。页面向 GitHub 验证账号并读取 main 的最新内容。令牌只存在于本次打开的管理页面内存中，退出后需重新登录。请在受信任的设备上使用。
+3. 分别编辑中英文，更新照片和联系方式。项目列表前 3 项为精选。填入「简历项目描述」才会进入简历。工作内容每行一条，可用全角竖线 ｜ 分隔加粗的短标题与正文。
+4. 预览主页和简历，必要时下载 JSON 备份。点击「保存并发布」后，后台将内容提交给 GitHub。公开仓库及其版本历史可被任何人查看，不要填入保密资料。GitHub Pages 完成部署后刷新公开页面。
+5. 如果提示版本冲突，请先下载当前备份，再重新登录并合并修改。刷新页面会丢失未发布的编辑。旧版浏览器本地存档不自动发布。
 
----
+站点用 GitHub 账号 ID 识别站长，由 GitHub 校验写入权限。请保持仓库只有本人有写入权限。撤销令牌可在 GitHub 个人设置中进行。开发接口见 [GitHub Contents 文档](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents)。
 
-## 🛠️ 日常维护与更新说明
+## 简历与本地维护
 
-### 方式一：在网页管理后台直接修改（最直观推荐）
-1. 直接访问私密地址 `https://laid966.github.io/admin.html`（无公开入口），输入站长访问密码解锁；
-2. 修改任何文字、添加新的实习或项目卡片，点击 **“保存并即刻生效”**；
-3. 点击 **“复制 site-data.js 代码”**，用复制的内容覆盖本地 `js/site-data.js`；
-4. 在终端执行 `git commit -am "update resume"` 和 `git push`，即可让全球访客永久看到最新版！
+浏览器打印使用当前简历内容，选择 A4、100% 比例、关闭浏览器页眉页脚并另存为 PDF。修改内容后请复查页数，过长的内容会自然分页。直接下载按钮只在当前资料与预制 PDF 版本一致时显示。发布新资料后仍可使用打印导出，旧静态 PDF 在重新生成前仍可通过原文件路径访问。
 
-### 方式二：直接编辑代码
-打开 `js/site-data.js`，修改里面的 JavaScript 对象属性即可。
+本地用 `python -m http.server 8166 --bind 127.0.0.1` 预览。若要更新直接下载的文件，请在具备中文字体和 Edge 的电脑上运行以下命令，检查两份文件后将 assets 下的 PDF 与 js/pdf-version.js 一同提交。
 
----
-
-## 📂 目录结构
-
-```text
-├── index.html              # 主页（关于我、教育背景、实习经历、代表作品、技能矩阵）
-├── resume.html             # 标准求职简历页面（一键导出高保真 PDF）
-├── admin.html              # 可视化管理后台（表单编辑、平台数据智能解析导入导出）
-├── css/
-│   ├── style.css           # 极简杂志风样式表
-│   └── print.css           # A4 纸张矢量级打印样式
-├── js/
-│   ├── site-data.js        # 核心数据源（已内置完整真实经历）
-│   ├── data-manager.js     # 本地缓存与智能导入解析引擎
-│   ├── main.js             # 主页交互逻辑与详情弹窗
-│   ├── resume.js           # 简历页面渲染
-│   └── admin.js            # 后台管理与多标签表单绑定
-└── assets/
-    └── images/
-        └── avatar.jpg      # 正装证件照
+```sh
+python -m pip install playwright pymupdf
+python _tools/build_pdf.py
 ```
+
+网站使用原生 ES 模块，无前端构建步骤。首页人物为根据本人照片制作的插画，项目封面为概念配图，简历使用真实证件照。
