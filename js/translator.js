@@ -9,14 +9,14 @@ const MODEL = 'openai-fast';
 
 const PROFILE_KEYS = ['role', 'focus', 'status', 'location', 'tags', 'bio', 'summary'];
 const SECTION_DEFS = [
-  { key: 'experience', fields: ['company', 'role', 'period'], list: 'points' },
+  { key: 'experience', fields: ['company', 'role', 'period', 'overview', 'tags'], lists: ['points', 'resumePoints'] },
   {
     key: 'projects',
     fields: ['title', 'period', 'label', 'tags', 'subtitle', 'problem', 'decision', 'result', 'resume'],
-    list: null,
+    lists: [],
   },
-  { key: 'education', fields: ['institution', 'degree', 'period', 'detail'], list: null },
-  { key: 'skills', fields: ['category', 'items'], list: null },
+  { key: 'education', fields: ['institution', 'degree', 'period', 'detail'], lists: [] },
+  { key: 'skills', fields: ['category', 'items'], lists: [] },
 ];
 const ENUM_FIELDS = new Set(['group', 'cover', 'logo']);
 
@@ -61,15 +61,15 @@ function collectTasks(zh, enOld, zhOld) {
           push(`${def.key}.${i}.${f}`, val, enOld?.[def.key]?.[i]?.[f], f === 'tags' ? 'tags' : 'text');
         }
       }
-      if (def.list) {
-        const arr = Array.isArray(item?.[def.list]) ? item[def.list] : [];
-        const oldArr = sameShape && Array.isArray(oldItem?.[def.list]) ? oldItem[def.list] : [];
+      for (const listKey of def.lists || []) {
+        const arr = Array.isArray(item?.[listKey]) ? item[listKey] : [];
+        const oldArr = sameShape && Array.isArray(oldItem?.[listKey]) ? oldItem[listKey] : [];
         arr.forEach((s, j) => {
           if (!sameShape || s !== oldArr[j]) {
             push(
-              `${def.key}.${i}.${def.list}.${j}`,
+              `${def.key}.${i}.${listKey}.${j}`,
               s,
-              enOld?.[def.key]?.[i]?.[def.list]?.[j],
+              enOld?.[def.key]?.[i]?.[listKey]?.[j],
               'bullet',
             );
           }
@@ -194,7 +194,7 @@ function buildBase(zh, enOld, zhOld) {
       }
       if (!sameShape) {
         for (const f of def.fields) if (typeof item?.[f] === 'string') base[f] = '';
-        if (def.list) base[def.list] = [];
+        for (const listKey of def.lists || []) if (Array.isArray(item?.[listKey])) base[listKey] = [];
       }
       return base;
     });
@@ -222,11 +222,14 @@ export async function translateZhToEn(zh, enOld, zhOld) {
   }
   // make sure bullet arrays remain well-formed
   for (const def of SECTION_DEFS) {
-    if (!def.list) continue;
+    const lists = def.lists || [];
+    if (!lists.length) continue;
     for (const item of en[def.key] || []) {
-      if (!Array.isArray(item?.[def.list])) continue;
-      for (let j = 0; j < item[def.list].length; j++) {
-        if (typeof item[def.list][j] !== 'string') item[def.list][j] = '';
+      for (const listKey of lists) {
+        if (!Array.isArray(item?.[listKey])) continue;
+        for (let j = 0; j < item[listKey].length; j++) {
+          if (typeof item[listKey][j] !== 'string') item[listKey][j] = '';
+        }
       }
     }
   }

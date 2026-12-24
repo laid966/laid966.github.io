@@ -88,7 +88,18 @@ ${
   ${experience
     .map(
       (job, i) => `<details ${!i ? 'open' : ''}>
-    <summary><div><h3>${e(job.company)}</h3><span>${e(job.role)}</span></div><time>${e(job.period)}</time>${icon('plus')}</summary>
+    <summary><div class="job-lead"><div class="job-head"><h3>${e(job.company)}</h3><span>${e(job.role)}</span></div>${
+      job.overview ? `<p class="job-overview">${e(job.overview)}</p>` : ''
+    }${
+      job.tags
+        ? `<div class="job-tags">${String(job.tags)
+            .split('/')
+            .map((x) => x.trim())
+            .filter(Boolean)
+            .map((x) => `<span>${e(x)}</span>`)
+            .join('')}</div>`
+        : ''
+    }</div><time>${e(job.period)}</time>${icon('plus')}</summary>
     <ul>${job.points.map((x) => `<li>${point(x)}</li>`).join('')}</ul>
   </details>`,
     )

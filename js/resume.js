@@ -1,4 +1,4 @@
-import { pdfVersion } from './pdf-version.js';
+import { pdfVersion } from './pdf-version.js?v=20261224d';
 import {
   $,
   app,
@@ -46,7 +46,9 @@ app.innerHTML = `
     experience,
     (job) => `<article>
     ${line(job.company, job.period, job.role)}
-    <ul>${job.points.map((text) => `<li>${point(text)}</li>`).join('')}</ul></article>`,
+    <ul>${(Array.isArray(job.resumePoints) && job.resumePoints.length ? job.resumePoints : job.points)
+      .map((text) => `<li>${point(text)}</li>`)
+      .join('')}</ul></article>`,
   )}
   ${section(t('产品项目', 'Selected projects'), selected, (x) => `<article>${line(x.title, x.period)}<p>${e(x.resume)}</p></article>`)}
   ${section(

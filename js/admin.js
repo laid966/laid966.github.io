@@ -14,7 +14,7 @@ const tabs = {
 const fields = {
   contact: ['phone', 'email', 'github'],
   profile: ['name', 'role', 'focus', 'status', 'location', 'tags', 'bio', 'summary'],
-  experience: ['company', 'role', 'period', 'points'],
+  experience: ['company', 'role', 'period', 'overview', 'tags', 'points', 'resumePoints'],
   projects: [
     'title',
     'period',
@@ -45,7 +45,9 @@ const names = {
   summary: '简历简介',
   company: '公司 / 团队',
   period: '时间',
+  overview: '角色概览（一句话，始终显示）',
   points: '工作内容（每行一项，使用 ｜ 分隔小标题与正文）',
+  resumePoints: '简历要点（每行一项，用于 PDF；留空则沿用工作内容）',
   title: '项目名称',
   label: '项目角色',
   tags: '关键词',
@@ -72,6 +74,7 @@ const multiline = [
   'bio',
   'summary',
   'points',
+  'resumePoints',
   'subtitle',
   'problem',
   'decision',
@@ -208,7 +211,7 @@ function render() {
 }
 function makeEntry(type) {
   return Object.fromEntries(
-    fields[type].map((k) => [k, k === 'points' ? [] : choices[k] ? Object.keys(choices[k])[0] : '']),
+    fields[type].map((k) => [k, k === 'points' || k === 'resumePoints' ? [] : choices[k] ? Object.keys(choices[k])[0] : '']),
   );
 }
 function editor() {
@@ -250,7 +253,7 @@ function editor() {
           : data[lang][tab][index];
     const value = event.target.value;
     obj[key] =
-      key === 'points'
+      key === 'points' || key === 'resumePoints'
         ? value
             .split('\n')
             .map((x) => x.trim())
@@ -289,7 +292,7 @@ function validate(candidate) {
     for (const field of fields[type]) {
       const value = obj?.[field];
       const valid =
-        field === 'points'
+        field === 'points' || field === 'resumePoints'
           ? Array.isArray(value) && value.every((v) => typeof v === 'string')
           : typeof value === 'string' && (!choices[field] || Object.hasOwn(choices[field], value));
       if (!valid) throw Error('请检查字段「' + names[field] + '」。');

@@ -11,7 +11,7 @@
       "role": "产品经理 (AI软件，消费电子)",
       "focus": "AI 智能硬件 · AI应用",
       "status": "求职方向：产品经理",
-      "location": "深圳 / 广州 /成都",
+      "location": "深圳 / 广州 / 成都",
       "bio": "就读于香港中文大学（深圳）。有韶音科技 AI 产品实习经历：作为实习生参与会议办公场景的 AI 耳机产品项目，从行业会议的信息需求出发设计行业专用提示词，并用评测集验证优化；也参与新一代产品的竞品、接入与端侧方案调研。希望成为一名既懂技术又懂用户的 AI 产品经理。",
       "summary": "就读于香港中文大学（深圳），本科毕业于电子科技大学，具备通信与机器人研发背景。有韶音科技 AI 产品实习经历，参与会议办公 AI 耳机产品项目：针对医疗、IT、销售等行业设计会议纪要提示词，结合模型偏好优化并用评测集验证效果；参与新一代产品竞品、MCP/CLI 接入与端侧 ASR 调研，参与健身产品用户调研并对接前后端需求。求职方向为 AI / 智能硬件产品经理。",
       "tags": "竞品分析 / 提示词与评测 / 用户研究 / 跨团队推进"
@@ -22,10 +22,18 @@
         "role": "AI 产品实习生",
         "period": "2026.10 - 至今",
         "points": [
-          "会议纪要设计｜实习期间参与会议办公场景的 AI 耳机产品项目，面向医疗、IT、销售等行业，结合各自的会议特点设计行业专用会议纪要提示词，而不是使用通用模板。",
-          "模型偏好与评测验证｜结合不同模型的输出偏好优化提示词；设计评测集，对比不同提示词方案生成的会议纪要，验证优化方案是否有效。",
-          "新一代产品调研｜参与新一代产品开发，对比国内外竞品，研究 MCP、CLI 等目标接入软件的支持情况，开展端侧 ASR 竞品分析，产出竞品分析文档。",
-          "用户调研与需求对接｜参与公司健身产品用户调研；对接前后端开发团队，提供产品需求并对齐实现要求。"
+          "场景与需求分析｜参与会议办公场景的 AI 耳机产品项目，围绕医疗、IT、销售等行业拆解会议纪要的使用场景与信息需求，为行业方案设计提供依据。",
+          "行业提示词设计｜结合不同行业的会议关注点与信息结构，设计行业专用会议纪要提示词，替代通用模板；依据不同模型的输出偏好迭代提示词结构与表达，让模型输出更贴合行业场景。",
+          "评测与验证｜设计评测集，对比不同提示词方案生成的会议纪要，验证优化方案是否有效，并为后续方案迭代提供依据。",
+          "新一代产品与竞品研究｜参与新一代产品开发，对比国内外竞品，研究目标软件对 MCP、CLI 等接入方式的支持，开展端侧 ASR 竞品分析，并产出竞品分析文档。",
+          "用户调研与需求协作｜参与公司健身产品用户调研；对接前后端开发团队，梳理并提供产品需求，对齐实现要求。"
+        ],
+        "overview": "参与公司会议办公场景的 AI 耳机产品项目，负责行业会议纪要提示词设计与评测验证，并参与新一代产品的竞品、接入与端侧方案调研，以及公司健身产品用户调研。",
+        "tags": "需求分析 / 提示词设计 / 评测验证 / 竞品研究 / 需求协作",
+        "resumePoints": [
+          "会议纪要方案｜参与会议办公 AI 耳机项目，针对医疗、IT、销售等行业拆解会议信息需求，设计行业专用会议纪要提示词，并结合不同模型输出偏好迭代优化。",
+          "评测与验证｜设计评测集，对比不同提示词方案生成的会议纪要，验证优化是否有效，为方案迭代提供依据。",
+          "新一代产品与用户调研｜参与国内外竞品、MCP/CLI 接入与端侧 ASR 调研并产出竞品分析文档；参与健身产品用户调研，对接前后端并对齐需求。"
         ]
       },
       {
@@ -33,8 +41,16 @@
         "role": "表情机器人团队 · 研究助理",
         "period": "2026.04 - 2026.09",
         "points": [
-          "产品定义｜面向陪伴和教育场景，将面部微表情拆解为关节控制需求，编写交互需求与接口规范，协调算法、结构和电控团队完成联调。",
-          "端侧部署｜将 Audio2Face 转为可在 RK3588 上离线运行的模型，减少云端依赖"
+          "产品定义｜面向陪伴和教育场景，将面部微表情拆解为关节控制需求，梳理系统边界与交互逻辑，输出交互需求与接口规范。",
+          "跨团队联调｜联动算法（Landmark 检测 / BlendShape 权重）、结构、电控与上位机团队，明确端到端数据流与接口规范，推动软硬件联调与表情效果迭代。",
+          "端侧部署｜将 Audio2Face 转为可在 RK3588 上离线运行的模型，减少云端依赖，支持机器人本地表情驱动。",
+          "市场与场景洞察｜调研仿生表情机器人市场及竞品，分析表情交互在陪护、教育、导览等场景的差异化价值，为产品商业化方向提供参考。"
+        ],
+        "overview": "面向陪伴与教育场景的表情机器人项目，参与产品需求定义与端侧模型部署，协调算法、结构、电控团队推进软硬件联调。",
+        "tags": "产品定义 / 需求规范 / 跨团队联调 / 端侧部署",
+        "resumePoints": [
+          "产品定义｜面向陪伴和教育场景，将面部微表情拆解为关节控制需求，输出交互需求与接口规范，协调算法、结构、电控团队完成软硬件联调。",
+          "端侧部署｜将 Audio2Face 转为可在 RK3588 上离线运行的模型，减少云端依赖。"
         ]
       },
       {
@@ -42,8 +58,16 @@
         "role": "运营技术支持实习生",
         "period": "2024.12 - 2025.02",
         "points": [
+          "需求调研与流程设计｜调研园区停车位分配需求，梳理角色权限与分配流程，撰写 SOP，推动原本依赖人工协调的资源分配转为线上管理。",
+          "多方协调与项目推进｜对接内部需求方、物业、运营商与施工方，参与弱电网络与会议系统等办公基础设施项目的需求评审、实施协调与验收。",
+          "降本增效｜协调多方优化园区网络，每年节省十余万元；建立高频故障跟踪流程与处置手册，使常见故障平均处理时间缩短约 40%。",
+          "标准化沉淀｜输出验收清单、变更记录等项目文档模板，沉淀可复用的项目管理与运营经验。"
+        ],
+        "overview": "参与企业办公基础设施的运营技术支持，围绕弱电网络、会议系统与资源调度等场景开展需求调研、流程设计与多方协调，推动服务线上化、标准化与降本增效。",
+        "tags": "需求调研 / 流程设计 / 项目推进 / 降本增效",
+        "resumePoints": [
           "流程设计｜调研园区停车位分配需求，梳理角色权限与分配流程，撰写 SOP，推动人工协调转为线上管理。",
-          "运营优化｜协调物业、运营商与施工方优化园区网络，每年节省十余万元。建立故障跟踪流程与处置手册，常见故障平均处理时间缩短约 40%。"
+          "降本增效｜协调多方优化园区网络，每年节省十余万元；建立高频故障跟踪与处置手册，常见故障平均处理时间缩短约 40%。"
         ]
       }
     ],
@@ -192,10 +216,18 @@
         "role": "AI Product Intern",
         "period": "Oct 2026 - Present",
         "points": [
-          "Meeting-summary design｜During my internship, I contributed to a meeting-and-office AI headphone product project. I designed industry-specific meeting-summary prompts for healthcare, IT, and sales teams, tailored to how meetings work in each industry rather than to a one-size-fits-all template.",
-          "Model adaptation and evaluation｜I tuned prompts to different models' output preferences and designed an evaluation set to compare summary variants, testing whether the optimizations actually helped.",
-          "Next-generation product research｜I contributed to next-generation product development by benchmarking domestic and international competitors, researching MCP and CLI integration support in target apps, analyzing competitors' on-device ASR approaches, and delivering a competitive-analysis report.",
-          "User research and requirements｜I participated in user research for the company's fitness product and worked with frontend and backend developers to share product requirements and align on implementation details."
+          "Scenario and requirements analysis｜Contributed to a meeting-and-office AI headphone product, analyzing meeting-summary use cases and information needs across healthcare, IT, sales, and other industries to inform solution design.",
+          "Industry-specific prompt design｜Designed dedicated meeting-summary prompts tailored to each industry's meeting priorities and information structure instead of using a generic template. Iterated prompt structure and wording based on how different models respond so outputs better fit each industry scenario.",
+          "Evaluation and validation｜Built an evaluation set to compare meeting summaries generated by different prompt variants, test whether the optimizations were effective, and inform subsequent iterations.",
+          "Next-generation product and competitor research｜Contributed to next-generation product development by benchmarking domestic and international competitors, researching MCP and CLI integration support in target software, analyzing competitors' on-device ASR approaches, and producing a competitive-analysis report.",
+          "User research and requirements collaboration｜Participated in user research for the company's fitness product; worked with frontend and backend developers to define product requirements and align on implementation details."
+        ],
+        "overview": "Contributed to the company's meeting-and-office AI headphone product, owning the design and evaluation of industry-specific meeting-summary prompts. Also contributed to next-generation product research on competitors, integrations, and on-device solutions, as well as user research for the company's fitness product.",
+        "tags": "Requirements analysis / Prompt design / Evaluation / Competitive research / Requirements collaboration",
+        "resumePoints": [
+          "Meeting-summary design｜Contributed to a meeting-and-office AI headphone project: analyzed meeting information needs across healthcare, IT, and sales, designed industry-specific meeting-summary prompts, and iterated on them based on different models' output preferences.",
+          "Evaluation and validation｜Built an evaluation set to compare meeting summaries produced by different prompt variants, validate whether optimizations were effective, and inform iteration.",
+          "Product research and user insights｜Contributed to domestic and international competitor, MCP/CLI integration, and on-device ASR research, delivering a competitive-analysis report; participated in fitness-product user research and aligned requirements with frontend and backend developers."
         ]
       },
       {
@@ -203,8 +235,16 @@
         "role": "Research Assistant, Facial Robotics",
         "period": "Apr 2026 - Sep 2026",
         "points": [
-          "Product definition｜Translated facial expressions into actuator requirements for companion and educational robots. Wrote interface specs and coordinated software, mechanical and controls teams.",
-          "On-device AI｜Converted Audio2Face for on-device offline inference on RK3588, reducing reliance on the cloud."
+          "Product definition｜For companion and education scenarios, broke down facial micro-expressions into actuator control requirements, clarified system boundaries and interaction logic, and produced interaction requirements and interface specifications.",
+          "Cross-functional integration｜Coordinated algorithm (Landmark detection / BlendShape weights), mechanical, electronics, and host software teams; defined end-to-end data flows and interface specifications to drive hardware-software integration and iterative improvements in expression quality.",
+          "On-device deployment｜Converted Audio2Face into a model that can run offline on RK3588, reducing cloud dependency and enabling local expression control on the robot.",
+          "Market and scenario insights｜Researched the facial-robot market and competitors, assessed the differentiated value of expressive interaction in companion, education, and guided-tour scenarios, and provided inputs for commercialization direction."
+        ],
+        "overview": "Worked on a companion and education facial-robotics project, contributing to product definition and on-device model deployment while coordinating algorithm, mechanical, and electronics teams through hardware-software integration.",
+        "tags": "Product definition / Requirements & specifications / Cross-team integration / On-device deployment",
+        "resumePoints": [
+          "Product definition｜For companion and education scenarios, translated facial micro-expressions into actuator control requirements, produced interaction requirements and interface specifications, and coordinated algorithm, mechanical, and electronics teams through hardware-software integration.",
+          "On-device deployment｜Converted Audio2Face into a model that runs offline on RK3588, reducing cloud dependency."
         ]
       },
       {
@@ -212,8 +252,16 @@
         "role": "Technical Operations Intern",
         "period": "Dec 2024 - Feb 2025",
         "points": [
-          "Workflow design｜Gathered requirements for parking-space allocation on campus, mapped role permissions and allocation workflows, and wrote an SOP to move coordination from manual to online.",
-          "Operations optimization｜Coordinated with property management, carriers, and contractors to optimize campus networks, saving over RMB 100,000 annually. Introduced issue tracking and playbooks that cut the average resolution time for common issues by about 40%."
+          "Requirements research and workflow design｜Researched parking-space allocation needs across the campus, mapped role permissions and allocation workflows, and wrote an SOP to move resource allocation from manual coordination to an online process.",
+          "Stakeholder coordination and delivery｜Worked with internal stakeholders, property management, carriers, and contractors on low-voltage network and meeting-system projects, covering requirements review, implementation coordination, and acceptance.",
+          "Cost reduction and efficiency｜Coordinated with multiple parties to optimize campus networks, saving over RMB 100,000 annually. Established tracking processes and playbooks for frequent issues, cutting average resolution time by about 40%.",
+          "Standardization｜Produced reusable project-management templates such as acceptance checklists and change logs to capture repeatable operations practices."
+        ],
+        "overview": "Supported operations for corporate office infrastructure, covering requirements research, workflow design, and cross-stakeholder coordination across low-voltage networks, meeting systems, and resource allocation to drive online, standardized services and cost reduction.",
+        "tags": "Requirements research / Workflow design / Project coordination / Cost reduction",
+        "resumePoints": [
+          "Workflow design｜Researched campus parking-space allocation needs, mapped role permissions and processes, and wrote an SOP to move manual coordination online.",
+          "Cost reduction and efficiency｜Coordinated campus network optimization that saves over RMB 100,000 annually; established tracking processes and playbooks that cut average resolution time for common issues by about 40%."
         ]
       }
     ],
