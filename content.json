@@ -182,8 +182,8 @@
       "focus": "AI Smart Hardware · AI Applications",
       "status": "Target role: Product Manager",
       "location": "Shenzhen / Guangzhou / Chengdu",
-      "bio": "Studying at The Chinese University of Hong Kong, Shenzhen. Has AI product internship experience at Shokz: during the internship, contributed to a meeting-and-office AI headphone product project, designed industry-specific prompts based on industry meeting information needs, and validated and optimized them with an evaluation set; also contributed to competitor, integration and on-device research for the next-generation product. Aspires to be an AI product manager who understands both technology and users.",
-      "summary": "Studying at The Chinese University of Hong Kong, Shenzhen; holds a bachelor’s degree from the University of Electronic Science and Technology of China, with a background in communications and robotics R&D. Has AI product internship experience at Shokz, contributing to a meeting-and-office AI headphone product project: designed industry-specific meeting-summary prompts for healthcare, IT and sales, optimized them with model preferences, and validated results with an evaluation set; contributed to next-generation product competitor, MCP/CLI integration and on-device ASR research, fitness-product user research, and requirements alignment with frontend and backend developers. Target role: AI / smart-hardware Product Manager.",
+      "bio": "I study at The Chinese University of Hong Kong, Shenzhen. During my AI product internship at Shokz, I contributed to a meeting-and-office AI headphone project: I designed industry-specific meeting-summary prompts grounded in each industry's information needs and validated the improvements with an evaluation set. I also contributed to competitor, integration, and on-device research for the next-generation product. I hope to become an AI product manager who understands both technology and users.",
+      "summary": "Graduate student at The Chinese University of Hong Kong, Shenzhen, with a bachelor's degree from UESTC and a background in communications and robotics R&D. During my AI product internship at Shokz, I contributed to a meeting-and-office AI headphone project: designed industry-specific meeting-summary prompts for healthcare, IT, and sales, tuned them to different models' output preferences, and built an evaluation set to validate results. Also contributed to competitor, MCP/CLI integration, and on-device ASR research for the next-generation product, took part in fitness-product user research, and aligned requirements with frontend and backend developers. Target role: AI / smart-hardware Product Manager.",
       "tags": "Competitive analysis / Prompts & evaluation / User research / Cross-team delivery"
     },
     "experience": [
@@ -192,10 +192,10 @@
         "role": "AI Product Intern",
         "period": "Oct 2026 - Present",
         "points": [
-          "Meeting-summary design | During the internship, contributed to a meeting-and-office AI headphone product project. Designed industry-specific meeting-summary prompts for industries such as healthcare, IT and sales, tailored to each industry’s meeting characteristics instead of using a generic template.",
-          "Model adaptation & evaluation | Optimized prompts based on different models’ output preferences; designed an evaluation set to compare meeting summaries produced by different prompt approaches and validate whether the optimizations were effective.",
-          "Next-gen product research | Contributed to next-generation product development by comparing domestic and international competitors, studying MCP and CLI integration support in target apps, analyzing competitors’ on-device ASR approaches and producing a competitive-analysis report.",
-          "User research & requirements | Participated in user research for the company’s fitness product; worked with frontend and backend developers to provide product requirements and align on implementation details."
+          "Meeting-summary design｜During my internship, I contributed to a meeting-and-office AI headphone product project. I designed industry-specific meeting-summary prompts for healthcare, IT, and sales teams, tailored to how meetings work in each industry rather than to a one-size-fits-all template.",
+          "Model adaptation and evaluation｜I tuned prompts to different models' output preferences and designed an evaluation set to compare summary variants, testing whether the optimizations actually helped.",
+          "Next-generation product research｜I contributed to next-generation product development by benchmarking domestic and international competitors, researching MCP and CLI integration support in target apps, analyzing competitors' on-device ASR approaches, and delivering a competitive-analysis report.",
+          "User research and requirements｜I participated in user research for the company's fitness product and worked with frontend and backend developers to share product requirements and align on implementation details."
         ]
       },
       {
@@ -204,7 +204,7 @@
         "period": "Apr 2026 - Sep 2026",
         "points": [
           "Product definition｜Translated facial expressions into actuator requirements for companion and educational robots. Wrote interface specs and coordinated software, mechanical and controls teams.",
-          "On-device AI｜Converted Audio2Face for offline inference on RK3588, reducing cloud dependency."
+          "On-device AI｜Converted Audio2Face for on-device offline inference on RK3588, reducing reliance on the cloud."
         ]
       },
       {
@@ -212,8 +212,8 @@
         "role": "Technical Operations Intern",
         "period": "Dec 2024 - Feb 2025",
         "points": [
-          "Workflow design｜Gathered parking allocation needs, mapped role permissions and allocation workflows, and wrote an SOP to move manual coordination online.",
-          "Operations｜Coordinated network upgrades that saved over RMB 100,000 annually. Introduced incident tracking and playbooks that cut average resolution time for common issues by about 40%."
+          "Workflow design｜Gathered requirements for parking-space allocation on campus, mapped role permissions and allocation workflows, and wrote an SOP to move coordination from manual to online.",
+          "Operations optimization｜Coordinated with property management, carriers, and contractors to optimize campus networks, saving over RMB 100,000 annually. Introduced issue tracking and playbooks that cut the average resolution time for common issues by about 40%."
         ]
       }
     ],

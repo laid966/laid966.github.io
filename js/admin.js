@@ -1,6 +1,7 @@
 import { $, app, esc, photo, brand } from './common.js?v=20261224b';
 import { login, publish, logout } from './repository.js';
 import { smartParseText } from './import.js';
+import { translateZhToEn } from './translator.js';
 
 const tabs = {
   profile: '个人资料',
@@ -89,7 +90,7 @@ let data,
 function signIn() {
   app.innerHTML = `<header><div class="bar wrap">${brand('Chengcheng Zhao')}</div></header>
     <form class="login"><h1>站点管理</h1>
-      <p>仅限站长本人（GitHub 账号 laid966）使用。登录后可直接修改并保存到线上；也可以不用令牌，先离线编辑草稿。</p>
+      <p>仅限站长本人（GitHub 账号 laid966）使用。你只需要维护<b>中文版</b>；点击「保存并发布」时，英文版会自动作为地道英文翻译同步更新，无需手改英文。</p>
       <div class="method">
         <h3>方式一 · 推荐：经典令牌（权限最全，一键创建）</h3>
         <ol><li><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=repo&description=portfolio-admin">点此打开经典令牌页（已自动勾选 repo 权限）↗</a></li>
@@ -109,7 +110,7 @@ function signIn() {
       <label>GitHub 访问令牌<input required type="password" id="credential" autocomplete="off" placeholder="ghp_… 或 github_pat_…"></label>
       <p id="error" role="alert"></p>
       <button class="button primary">验证并读取云端内容</button>
-      <button type="button" class="button" id="offline-login" style="width:100%;margin-top:10px;">不用令牌 · 离线编辑草稿</button>
+      <button type="button" class="button" id="offline-login">不用令牌 · 离线编辑草稿</button>
     </form>`;
   $('form').onsubmit = async (event) => {
     event.preventDefault();
@@ -167,9 +168,8 @@ const form = (type, obj, index) =>
   `<div class="fields">${fields[type].map((key) => field(obj, key, index)).join('')}</div>`;
 
 function render() {
-  $('#switch').textContent = lang === 'zh' ? '编辑英文版' : '编辑中文版';
-  $('#version').textContent = (lang === 'zh' ? '中文版' : '英文版') + (offline ? ' · 离线草稿' : '');
-  $('#lang-banner').innerHTML = `当前正在编辑 <b>${lang === 'zh' ? '中文版' : 'English 英文版'}</b>；保存并发布只会更新这一种语言。另一种语言请点右上角「${lang === 'zh' ? '编辑英文版' : '编辑中文版'}」切换后同步修改。`;
+  $('#version').textContent = '中文版' + (offline ? ' · 离线草稿' : '');
+  $('#lang-banner').innerHTML = '当前只编辑 <b>中文版</b>；保存并发布时，英文版会自动按地道简历英文翻译并同步到英文主页与英文简历，无需手工修改英文。';
   $('.tabs').innerHTML = Object.entries(tabs)
     .map(([k, v]) => `<button class="${tab === k ? 'active' : ''}" data-tab="${k}">${v}</button>`)
     .join('');
@@ -181,7 +181,7 @@ function render() {
       ${form('contact', data.contact, 'contact')}</div>`;
     $('#upload').onchange = replacePhoto;
   } else if (tab === 'backup') {
-    content.innerHTML = `<div class="panel"><h2>数据备份</h2><p>导出包含两种语言和联系方式的 JSON。恢复后需手动发布。</p>
+    content.innerHTML = `<div class="panel"><h2>数据备份</h2><p>导出包含中英文和联系方式的 content.json（英文由中文自动翻译）。恢复后需手动发布。</p>
       <button class="button" id="export">下载当前备份</button>
       <label>恢复本站新版备份<input type="file" accept=".json" id="restore"></label></div>
       <div class="panel"><h2>从文本提取资料</h2><p>提取联系方式并向当前语言添加识别到的教育与实习经历。请逐项核对。</p>
@@ -192,7 +192,7 @@ function render() {
   } else {
     const list = data[lang][tab];
     content.innerHTML =
-      `<div class="row"><p>${tab === 'projects' ? '首页精选按前 3 项展示。' : ''}仅修改当前语言，另一语言请切换后同步编辑。</p>
+      `<div class="row"><p>${tab === 'projects' ? '首页精选按前 3 项展示。' : ''}只改中文即可，保存时英文自动翻译同步。</p>
       <button class="button" data-action="add">＋ 新增</button></div>` +
       list
         .map(
@@ -214,7 +214,7 @@ function makeEntry(type) {
 function editor() {
   app.innerHTML = `<fieldset id="editor">
     <header><div class="bar wrap"><b>站点管理 · <span id="version"></span></b><div class="actions">
-      <button id="switch" class="button"></button><button id="logout">退出</button></div></div></header>
+      <button id="logout">退出</button></div></div></header>
     <main class="wrap"><div class="tabs"></div><div id="lang-banner" class="lang-banner"></div><div id="form"></div></main>
     <div id="savebar"><div class="wrap"><span id="notice" role="status"></span>
     <button id="home" class="button">预览主页</button><button id="cv" class="button">预览简历</button>
@@ -232,10 +232,6 @@ function editor() {
     sessionStorage.removeItem('preview');
     logout();
     signIn();
-  };
-  $('#switch').onclick = () => {
-    lang = lang === 'zh' ? 'en' : 'zh';
-    render();
   };
   $('.tabs').onclick = (event) => {
     if (event.target.dataset.tab) {
@@ -323,27 +319,49 @@ async function save() {
     validate(data);
     if (!confirm('中英文、照片和联系方式将一并提交到公开仓库，历史版本会保留。确认发布？')) return;
     lock(true);
-    report('正在提交…');
     const next = structuredClone(data);
+    const old = JSON.parse(original);
+    if (JSON.stringify(next.zh) !== JSON.stringify(old.zh)) {
+      report('检测到中文修改，正在自动翻译成地道英文…');
+      next.en = await translateZhToEn(next.zh, next.en, old.zh);
+      validate(next);
+    }
+    report('正在提交…');
 
     const commit = await publish(next);
     data = next;
     original = JSON.stringify(data);
-    report('已保存 ' + commit.slice(0, 7) + '。GitHub Pages 更新通常需要 30–90 秒，之后刷新前台页面即可看到新版（已修复旧缓存问题）。', true);
+    report('已保存 ' + commit.slice(0, 7) + '，英文已自动翻译同步。GitHub Pages 更新通常需要 30–90 秒，之后刷新前台即可看到新版。', true);
   } catch (error) {
     report(error.message);
   } finally {
     lock(false);
   }
 }
-function downloadDraft() {
+async function downloadDraft() {
   if (!data) return;
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }));
-  a.download = 'content.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  report('已导出 content.json。请到 GitHub 仓库首页 → Add file → Upload files，替换 content.json 并提交。', true);
+  try {
+    lock(true);
+    const next = structuredClone(data);
+    const old = JSON.parse(original);
+    if (JSON.stringify(next.zh) !== JSON.stringify(old.zh)) {
+      report('检测到中文修改，正在自动翻译成地道英文…');
+      next.en = await translateZhToEn(next.zh, next.en, old.zh);
+      validate(next);
+    }
+    data = next;
+    original = JSON.stringify(data);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }));
+    a.download = 'content.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    report('已导出 content.json（中文与自动翻译的英文一并更新）。请到 GitHub 仓库首页 → Add file → Upload files，替换 content.json 并提交。', true);
+  } catch (error) {
+    report(error.message);
+  } finally {
+    lock(false);
+  }
 }
 async function replacePhoto(event) {
   const file = event.target.files[0];
