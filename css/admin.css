@@ -121,6 +121,19 @@
 .admin .panel {
   margin-bottom: 20px;
 }
+.admin .lang-banner {
+  background: #eef5fc;
+  border: 1px solid #c6ddf4;
+  color: #0b4a8f;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 4px 0 18px;
+}
+.admin .lang-banner b {
+  color: #073b73;
+}
 .admin .fields {
   display: grid;
   grid-template-columns: 1fr 1fr;

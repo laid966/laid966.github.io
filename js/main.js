@@ -13,7 +13,7 @@ import {
   photo,
   languageButton,
   bindLanguage,
-} from './common.js';
+} from './common.js?v=20261224b';
 
 const root = document.documentElement;
 root.dataset.theme =

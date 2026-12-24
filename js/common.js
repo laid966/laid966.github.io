@@ -33,7 +33,7 @@ export async function read() {
   try {
     const data = preview
       ? JSON.parse(sessionStorage.getItem('preview'))
-      : await fetch('content.json', { cache: 'no-cache' }).then((r) => r.json());
+      : await fetch('content.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json());
     if (!data?.[lang]) throw Error('Missing content');
     return data;
   } catch (error) {

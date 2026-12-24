@@ -14,7 +14,7 @@
       "location": "深圳 / 广州 / 成都",
       "bio": "就读于香港中文大学（深圳）。有韶音科技 AI 产品实习经历：作为实习生参与会议办公场景的 AI 耳机产品项目，从行业会议的信息需求出发设计行业专用提示词，并用评测集验证优化；也参与新一代产品的竞品、接入与端侧方案调研。希望成为一名既懂技术又懂用户的 AI 产品经理。",
       "summary": "就读于香港中文大学（深圳），本科毕业于电子科技大学，具备通信与机器人研发背景。有韶音科技 AI 产品实习经历，参与会议办公 AI 耳机产品项目：针对医疗、IT、销售等行业设计会议纪要提示词，结合模型偏好优化并用评测集验证效果；参与新一代产品竞品、MCP/CLI 接入与端侧 ASR 调研，参与健身产品用户调研并对接前后端需求。求职方向为 AI / 智能硬件产品经理。",
-      "tags": "竞品分析/ 提示词与评测 /用户研究 / 跨团队推进"
+      "tags": "竞品分析 / 提示词与评测 / 用户研究 / 跨团队推进"
     },
     "experience": [
       {
@@ -178,13 +178,13 @@
   "en": {
     "profile": {
       "name": "Chengcheng Zhao",
-      "role": "Product Manager (AI)",
-      "focus": "AI headphones & smart hardware · LLM applications",
-      "status": "Product management focus · AI & smart hardware",
-      "location": "Shenzhen / Guangzhou / Beijing",
-      "bio": "I’m a master’s student in Communications Engineering at CUHK-Shenzhen with AI product internship experience at Shokz. During my internship, I contributed to a meeting-and-office AI headphone product project. I designed industry-specific meeting-summary prompts based on each industry’s needs, optimized them for different models, and validated improvements with an evaluation set. I also contributed to competitive, MCP/CLI integration and on-device ASR research for the next-generation product. I aim to be an AI product manager who understands both technology and users.",
-      "summary": "Master’s student in Communications Engineering at CUHK-Shenzhen, with a bachelor’s degree in Communications Engineering from UESTC and a background in communications and robotics R&D. During an AI product internship at Shokz, contributed to a meeting-and-office AI headphone product project: designed industry-specific meeting-summary prompts for healthcare, IT and sales, adapted them to different models’ preferences, and built an evaluation set to validate improvements. Also contributed to next-generation product research on domestic and international competitors, MCP/CLI integration and on-device ASR, participated in fitness-product user research, and aligned product requirements with frontend and backend developers. Seeking AI / smart-hardware Product Manager roles.",
-      "tags": "User research / Prompts & evaluation / Competitive analysis / Cross-team delivery"
+      "role": "Product Manager (AI Software, Consumer Electronics)",
+      "focus": "AI Smart Hardware · AI Applications",
+      "status": "Target role: Product Manager",
+      "location": "Shenzhen / Guangzhou / Chengdu",
+      "bio": "Studying at The Chinese University of Hong Kong, Shenzhen. Has AI product internship experience at Shokz: during the internship, contributed to a meeting-and-office AI headphone product project, designed industry-specific prompts based on industry meeting information needs, and validated and optimized them with an evaluation set; also contributed to competitor, integration and on-device research for the next-generation product. Aspires to be an AI product manager who understands both technology and users.",
+      "summary": "Studying at The Chinese University of Hong Kong, Shenzhen; holds a bachelor’s degree from the University of Electronic Science and Technology of China, with a background in communications and robotics R&D. Has AI product internship experience at Shokz, contributing to a meeting-and-office AI headphone product project: designed industry-specific meeting-summary prompts for healthcare, IT and sales, optimized them with model preferences, and validated results with an evaluation set; contributed to next-generation product competitor, MCP/CLI integration and on-device ASR research, fitness-product user research, and requirements alignment with frontend and backend developers. Target role: AI / smart-hardware Product Manager.",
+      "tags": "Competitive analysis / Prompts & evaluation / User research / Cross-team delivery"
     },
     "experience": [
       {
@@ -204,7 +204,7 @@
         "period": "Apr 2026 - Sep 2026",
         "points": [
           "Product definition｜Translated facial expressions into actuator requirements for companion and educational robots. Wrote interface specs and coordinated software, mechanical and controls teams.",
-          "On-device AI｜Converted Audio2Face for offline inference on RK3588, reducing cloud dependency and cutting development iteration time by about 50%."
+          "On-device AI｜Converted Audio2Face for offline inference on RK3588, reducing cloud dependency."
         ]
       },
       {
@@ -212,7 +212,7 @@
         "role": "Technical Operations Intern",
         "period": "Dec 2024 - Feb 2025",
         "points": [
-          "Workflow design｜Gathered parking allocation needs and defined permissions and workflows in a PRD to move manual coordination online.",
+          "Workflow design｜Gathered parking allocation needs, mapped role permissions and allocation workflows, and wrote an SOP to move manual coordination online.",
           "Operations｜Coordinated network upgrades that saved over RMB 100,000 annually. Introduced incident tracking and playbooks that cut average resolution time for common issues by about 40%."
         ]
       }

@@ -14,7 +14,7 @@ import {
   languageButton,
   bindLanguage,
   preview,
-} from './common.js';
+} from './common.js?v=20261224b';
 const data = await read();
 const { profile: p, experience, education, projects, skills } = data[lang];
 const c = data.contact;

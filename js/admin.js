@@ -1,4 +1,4 @@
-import { $, app, esc, photo, brand } from './common.js';
+import { $, app, esc, photo, brand } from './common.js?v=20261224b';
 import { login, publish, logout } from './repository.js';
 import { smartParseText } from './import.js';
 
@@ -129,7 +129,7 @@ function signIn() {
   };
   $('#offline-login').onclick = async () => {
     try {
-      const response = await fetch('content.json', { cache: 'no-cache' });
+      const response = await fetch('content.json?t=' + Date.now(), { cache: 'no-store' });
       if (!response.ok) throw Error('无法读取 content.json。');
       data = await response.json();
       original = JSON.stringify(data);
@@ -169,6 +169,7 @@ const form = (type, obj, index) =>
 function render() {
   $('#switch').textContent = lang === 'zh' ? '编辑英文版' : '编辑中文版';
   $('#version').textContent = (lang === 'zh' ? '中文版' : '英文版') + (offline ? ' · 离线草稿' : '');
+  $('#lang-banner').innerHTML = `当前正在编辑 <b>${lang === 'zh' ? '中文版' : 'English 英文版'}</b>；保存并发布只会更新这一种语言。另一种语言请点右上角「${lang === 'zh' ? '编辑英文版' : '编辑中文版'}」切换后同步修改。`;
   $('.tabs').innerHTML = Object.entries(tabs)
     .map(([k, v]) => `<button class="${tab === k ? 'active' : ''}" data-tab="${k}">${v}</button>`)
     .join('');
@@ -214,7 +215,7 @@ function editor() {
   app.innerHTML = `<fieldset id="editor">
     <header><div class="bar wrap"><b>站点管理 · <span id="version"></span></b><div class="actions">
       <button id="switch" class="button"></button><button id="logout">退出</button></div></div></header>
-    <main class="wrap"><div class="tabs"></div><div id="form"></div></main>
+    <main class="wrap"><div class="tabs"></div><div id="lang-banner" class="lang-banner"></div><div id="form"></div></main>
     <div id="savebar"><div class="wrap"><span id="notice" role="status"></span>
     <button id="home" class="button">预览主页</button><button id="cv" class="button">预览简历</button>
     <button class="button primary" id="publish">保存并发布</button></div></div>
@@ -328,7 +329,7 @@ async function save() {
     const commit = await publish(next);
     data = next;
     original = JSON.stringify(data);
-    report('已保存 ' + commit.slice(0, 7) + '。等待 GitHub Pages 更新后可打印新版 PDF。', true);
+    report('已保存 ' + commit.slice(0, 7) + '。GitHub Pages 更新通常需要 30–90 秒，之后刷新前台页面即可看到新版（已修复旧缓存问题）。', true);
   } catch (error) {
     report(error.message);
   } finally {
