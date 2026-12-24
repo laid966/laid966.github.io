@@ -6,7 +6,10 @@
 
 ## 在线编辑
 
-1. 使用 laid966 登录 GitHub，前往[创建精细访问令牌](https://github.com/settings/personal-access-tokens/new)。仅选择 laid966.github.io 仓库，授予 Contents 的 Read and write 权限，设置合适的到期日。请勿向其他人发送令牌。
+1. 使用 laid966 登录 GitHub。后台支持两种登录令牌，任选其一：
+   - **经典令牌（推荐，权限最全）**：打开[一键创建经典令牌](https://github.com/settings/tokens/new?scopes=repo&description=portfolio-admin)，已预选 `repo` 权限，选择有效期后生成并复制令牌；
+   - **精细令牌（最小权限）**：打开[创建精细访问令牌](https://github.com/settings/personal-access-tokens/new)，仅选择 laid966.github.io 仓库，授予 Contents 的 Read and write 权限。
+   请勿向其他人发送令牌。没有令牌也可以直接点后台的「离线编辑草稿」，导出 content.json 后到 GitHub 网页替换。
 2. 在本站的 [管理页](https://laid966.github.io/admin.html) 输入令牌。页面向 GitHub 验证账号并读取 main 的最新内容。令牌只存在于本次打开的管理页面内存中，退出后需重新登录。请在受信任的设备上使用。
 3. 分别编辑中英文，更新照片和联系方式。项目列表前 3 项为精选。填入「简历项目描述」才会进入简历。工作内容每行一条，可用全角竖线 ｜ 分隔加粗的短标题与正文。
 4. 预览主页和简历，必要时下载 JSON 备份。点击「保存并发布」后，后台将内容提交给 GitHub。公开仓库及其版本历史可被任何人查看，不要填入保密资料。GitHub Pages 完成部署后刷新公开页面。

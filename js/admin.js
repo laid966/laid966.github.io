@@ -83,18 +83,33 @@ let data,
   original,
   lang = 'zh',
   tab = 'profile',
-  busy = false;
+  busy = false,
+  offline = false;
 
 function signIn() {
   app.innerHTML = `<header><div class="bar wrap">${brand('Chengcheng Zhao')}</div></header>
     <form class="login"><h1>站点管理</h1>
-      <p>仅限 GitHub 账号 laid966。使用只授权给本站仓库的精细访问令牌登录，令牌只在当前页面内存中使用。</p>
-      <ol><li><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new">创建 GitHub 令牌 ↗</a>，设置名称和有效期。</li>
-      <li>选择 Only select repositories，仅勾选 laid966.github.io。</li>
-      <li>为 Contents 选择 Read and write，生成并复制令牌。</li></ol>
-      <label>GitHub 访问令牌<input required type="password" id="credential" autocomplete="off" placeholder="github_pat_…"></label>
+      <p>仅限站长本人（GitHub 账号 laid966）使用。登录后可直接修改并保存到线上；也可以不用令牌，先离线编辑草稿。</p>
+      <div class="method">
+        <h3>方式一 · 推荐：经典令牌（权限最全，一键创建）</h3>
+        <ol><li><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/tokens/new?scopes=repo&description=portfolio-admin">点此打开经典令牌页（已自动勾选 repo 权限）↗</a></li>
+          <li>确认 GitHub 账号为 <b>laid966</b>，设置有效期（可自定义为 1 年），点击生成并复制 <code>ghp_…</code> 令牌。</li></ol>
+        <p>经典令牌勾选 <code>repo</code> 后拥有本站公开仓库的完整读写权限，保存并发布不会再出现权限不足。</p>
+      </div>
+      <div class="method">
+        <h3>方式二 · 最小权限：精细令牌</h3>
+        <ol><li><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new">创建 GitHub 精细访问令牌 ↗</a></li>
+          <li>Repository access 选择 Only select repositories，仅勾选 <b>laid966.github.io</b>。</li>
+          <li>Repository permissions → <b>Contents: Read and write</b>（Metadata 会自动带 Read-only）。</li></ol>
+      </div>
+      <div class="method">
+        <h3>方式三 · 完全不用令牌：离线草稿</h3>
+        <p>没有令牌或不想折腾权限时，点下方「不用令牌 · 离线编辑草稿」。修改只保存在本机，改完点「导出 content.json」，再到 GitHub 仓库网页用上传文件替换 content.json 即可发布。</p>
+      </div>
+      <label>GitHub 访问令牌<input required type="password" id="credential" autocomplete="off" placeholder="ghp_… 或 github_pat_…"></label>
       <p id="error" role="alert"></p>
       <button class="button primary">验证并读取云端内容</button>
+      <button type="button" class="button" id="offline-login" style="width:100%;margin-top:10px;">不用令牌 · 离线编辑草稿</button>
     </form>`;
   $('form').onsubmit = async (event) => {
     event.preventDefault();
@@ -108,8 +123,21 @@ function signIn() {
       original = JSON.stringify(data);
       editor();
     } catch (error) {
-      $('#error').textContent = error.message;
+      $('#error').textContent = error.message + ' 如果令牌权限仍不够，请改用上方「经典令牌」或「离线编辑草稿」。';
       button.disabled = false;
+    }
+  };
+  $('#offline-login').onclick = async () => {
+    try {
+      const response = await fetch('content.json', { cache: 'no-cache' });
+      if (!response.ok) throw Error('无法读取 content.json。');
+      data = await response.json();
+      original = JSON.stringify(data);
+      offline = true;
+      editor();
+      report('离线草稿模式：修改只保存在当前页面；改完点右侧「导出 content.json」，再到 GitHub 网页替换 content.json。');
+    } catch (error) {
+      $('#error').textContent = error.message;
     }
   };
 }
@@ -140,7 +168,7 @@ const form = (type, obj, index) =>
 
 function render() {
   $('#switch').textContent = lang === 'zh' ? '编辑英文版' : '编辑中文版';
-  $('#version').textContent = lang === 'zh' ? '中文版' : '英文版';
+  $('#version').textContent = (lang === 'zh' ? '中文版' : '英文版') + (offline ? ' · 离线草稿' : '');
   $('.tabs').innerHTML = Object.entries(tabs)
     .map(([k, v]) => `<button class="${tab === k ? 'active' : ''}" data-tab="${k}">${v}</button>`)
     .join('');
@@ -193,6 +221,10 @@ function editor() {
   </fieldset>`;
   render();
   changed();
+  if (offline) {
+    $('#publish').textContent = '导出 content.json';
+    report('离线草稿模式：修改只在本机，点右侧「导出 content.json」后到 GitHub 网页替换即可同步。');
+  }
   $('#logout').onclick = () => {
     if (dirty() && !confirm('退出将放弃所有未发布的内容，确定退出？')) return;
     data = original = null;
@@ -246,7 +278,7 @@ function editor() {
   };
   $('#home').onclick = () => preview('index.html');
   $('#cv').onclick = () => preview('resume.html');
-  $('#publish').onclick = save;
+  $('#publish').onclick = offline ? downloadDraft : save;
 }
 function preview(file) {
   sessionStorage.setItem('preview', JSON.stringify(data));
@@ -302,6 +334,15 @@ async function save() {
   } finally {
     lock(false);
   }
+}
+function downloadDraft() {
+  if (!data) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }));
+  a.download = 'content.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  report('已导出 content.json。请到 GitHub 仓库首页 → Add file → Upload files，替换 content.json 并提交。', true);
 }
 async function replacePhoto(event) {
   const file = event.target.files[0];
